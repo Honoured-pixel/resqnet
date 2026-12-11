@@ -18,8 +18,7 @@ services:
     plan: free
     healthCheckPath: /api/v1/health
     buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm build:packages && pnpm --filter @resqnet/api prisma:generate && pnpm --filter @resqnet/api build
-    preDeployCommand: pnpm --filter @resqnet/api prisma:migrate:deploy && pnpm --filter @resqnet/api prisma:seed
-    startCommand: node apps/api/dist/main.js
+    startCommand: pnpm --filter @resqnet/api prisma:migrate:deploy && pnpm --filter @resqnet/api prisma:seed && node apps/api/dist/main.js
     envVars:
       - key: NODE_ENV
         value: production

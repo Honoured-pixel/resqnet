@@ -31,9 +31,9 @@ git push -u origin main
 2. Connect your GitHub repository (`<YOUR_GITHUB_USERNAME>/resqnet`). Render detects [render.yaml](../../render.yaml) automatically.
 3. When prompted for `CORS_ORIGINS`, temporarily enter `http://localhost:5173` (you will update it with your live Vercel URL right after Step 3).
 4. Click **Apply**. Render will provision:
-   - `resqnet-postgres` (PostgreSQL 16; `preDeployCommand` executes `prisma migrate deploy`, running `CREATE EXTENSION IF NOT EXISTS postgis;` and seeding RBAC roles, permissions, skills, and resource definitions).
+   - `resqnet-postgres` (PostgreSQL 16; startup runs `prisma migrate deploy`, executing `CREATE EXTENSION IF NOT EXISTS postgis;` and seeding RBAC roles, permissions, skills, and resource definitions).
    - `resqnet-redis` (Managed Redis / Key Value wired via `REDIS_URL`).
-   - `resqnet-api` (`node apps/api/dist/main.js`, health-checked at `/api/v1/health`).
+   - `resqnet-api` (`prisma migrate deploy && prisma seed && node apps/api/dist/main.js`, health-checked at `/api/v1/health` — works on Free plan where Render `preDeployCommand` is paid-only).
 5. Copy your backend URL from Render, e.g.:
    `https://resqnet-api.onrender.com`
 6. *(Optional — staging test accounts only)* Set `SEED_DEMO_ACCOUNTS=true` on `resqnet-api` in Render Environment Variables and trigger a deploy once if you want the 4 `@resqnet.local` test users created, then change it back to `false`.
