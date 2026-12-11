@@ -1,0 +1,31 @@
+{
+  "name": "resqnet-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ResQNet — Enterprise-Grade Community Emergency Response Platform",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"@resqnet/api\" --filter \"@resqnet/web\" dev",
+    "dev:api": "pnpm --filter @resqnet/api dev",
+    "dev:web": "pnpm --filter @resqnet/web dev",
+    "build": "pnpm build:packages && pnpm --filter @resqnet/api build && pnpm --filter @resqnet/web build",
+    "build:packages": "pnpm --filter \"./packages/*\" build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "prisma:generate": "pnpm --filter @resqnet/api prisma:generate",
+    "prisma:migrate": "pnpm --filter @resqnet/api prisma:migrate:dev",
+    "prisma:seed": "pnpm --filter @resqnet/api prisma:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "tsup": "^9.0.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

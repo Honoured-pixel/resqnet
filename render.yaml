@@ -1,0 +1,54 @@
+databases:
+  - name: resqnet-postgres
+    plan: free
+    postgresMajorVersion: "16"
+    databaseName: resqnet_db
+    user: resqnet
+
+services:
+  - type: keyvalue
+    name: resqnet-redis
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
+
+  - type: web
+    name: resqnet-api
+    runtime: node
+    plan: free
+    healthCheckPath: /api/v1/health
+    buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm build:packages && pnpm --filter @resqnet/api prisma:generate && pnpm --filter @resqnet/api build
+    preDeployCommand: pnpm --filter @resqnet/api prisma:migrate:deploy && pnpm --filter @resqnet/api prisma:seed
+    startCommand: node apps/api/dist/main.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_PREFIX
+        value: api/v1
+      - key: LOG_LEVEL
+        value: info
+      - key: SWAGGER_ENABLED
+        value: "true"
+      - key: BULLMQ_ENABLED
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: SEED_DEMO_ACCOUNTS
+        value: "false"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: resqnet-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: resqnet-redis
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true

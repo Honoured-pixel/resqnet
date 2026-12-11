@@ -1,0 +1,30 @@
+{
+  "name": "@resqnet/validation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@resqnet/shared-types": "workspace:*",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@resqnet/config": "workspace:*",
+    "vitest": "^3.2.7"
+  }
+}

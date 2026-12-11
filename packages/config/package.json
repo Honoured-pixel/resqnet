@@ -1,0 +1,18 @@
+{
+  "name": "@resqnet/config",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./tailwind.preset.cjs",
+  "exports": {
+    "./tailwind.preset": "./tailwind.preset.cjs",
+    "./eslint": "./eslint.base.mjs",
+    "./tsconfig.nestjs.json": "./tsconfig.nestjs.json",
+    "./tsconfig.react.json": "./tsconfig.react.json"
+  },
+  "scripts": {
+    "lint": "echo \"@resqnet/config lint ok\"",
+    "typecheck": "echo \"@resqnet/config typecheck ok\"",
+    "test": "echo \"@resqnet/config tests ok\"",
+    "build": "echo \"@resqnet/config build ok\""
+  }
+}

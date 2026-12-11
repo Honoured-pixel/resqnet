@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+apps/mobile/.expo/
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Backups & Local Storage
+backups/
+apps/api/uploads/
+*.sql.gz
+*.log
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

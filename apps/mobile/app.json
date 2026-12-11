@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "ResQNet",
+    "slug": "resqnet",
+    "version": "1.0.0",
+    "scheme": "resqnet",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFFFFF",
+    "primaryColor": "#E53935",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.resqnet.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "ResQNet uses your location to attach accurate coordinates to SOS requests and match nearby responders.",
+        "NSPhotoLibraryUsageDescription": "Attach optional emergency scene photographs to SOS reports.",
+        "NSCameraUsageDescription": "Capture emergency scene photographs to assist emergency coordinators."
+      }
+    },
+    "android": {
+      "package": "org.resqnet.mobile",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow ResQNet to share your coordinates during an SOS emergency or active volunteer duty."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#E53935"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
